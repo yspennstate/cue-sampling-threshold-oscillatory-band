@@ -1,0 +1,472 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdfauthor={Yitzchak Shmalo},pdftitle={The sampling threshold for a real oscillatory band in the circular unitary ensemble}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\T}{\mathbb T}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\ind}{\mathbf 1}
+\renewcommand{\Re}{\operatorname{Re}}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks
+\title{The sampling threshold for a real oscillatory band\\in the circular unitary ensemble}
+\author{Yitzchak Shmalo\thanks{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer
+Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Work done while in research
+partnership with Axia (BRAG Research Partnership).}}
+\date{30 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We sample the real part of a complex band of $M$ consecutive frequencies at the eigenangles of a Haar unitary matrix of size $N$. The carrier frequency is of order $N$. A real algebraic polynomial of degree below $K$ may be added. We prove that the empirical $L^1$ and $L^2$ norms control both components in both directions, with fixed constants and probability tending to one, exactly when $M=O(N/\log N)$ and $K=o(\sqrt N)$. The bounds hold simultaneously over the carrier and persist under small perturbations of each sample on the scale $1/N$. The obstruction comes from short intervals in which every sampled phase lies near a zero of a sine. Such intervals can occur even when they contain many eigenangles.
+\end{abstract}
+
+\noindent\emph{MSC 2020:} 60B20; 42A05, 94A20.
+\emph{Keywords:} circular unitary ensemble, sampling inequality, Marcinkiewicz--Zygmund inequality, determinantal point
+process, gaps between eigenvalues.
+
+\section{The question and the answer}
+
+Write $x_i\in[0,1)$ for the eigenangles of a Haar unitary matrix divided by $2\pi$, $1\le i\le N$. Fix $0<c_0\le C_0<\infty$ and $\beta\ge0$. For integers $K,M\ge1$, let $p$ be a real polynomial of degree less than $K$ and let
+\[
+ q(t)=\sum_{j=0}^{M-1}q_j e^{2\pi ijt},\qquad q_j\in\C.
+\]
+The observable and the two norms to be compared are
+\begin{align*}
+ g(t)&=p(t)+e^{-\beta t}\Re\big(e^{i\Omega t}q(t)\big),\qquad
+ c_0N\le\Omega\le C_0N,\\
+ W_r(p,q)&=\norm p_r+\norm q_r,\qquad
+ D_r(g,u)=\left(\frac1N\sum_{i=1}^N|g(u_i)|^r\right)^{1/r}.
+\end{align*}
+The unsubscripted domain of integration is $[0,1]$ with Lebesgue measure. We ask for deterministic constants $b,B_1,\eta>0$ such that, with probability tending to one,
+\begin{equation}\label{mz}
+ b W_r(p,q)\le D_r(g,u)\le B_1 W_r(p,q)
+\end{equation}
+for every $p,q,\Omega$, both $r=1,2$, and every $u\in[0,1]^N$ with
+$\norm{u-x}_\infty\le\eta/N$. Here the displacement is on the interval, even at its endpoints.
+
+\begin{theorem}\label{main}
+For sequences $K=K_N$ and $M=M_N$, the bounds \eqref{mz} hold in this sense if and only if
+\begin{equation}\label{crit}
+ M=O(N/\log N)\qquad\text{and}\qquad K=o(\sqrt N).
+\end{equation}
+In the sufficient direction the constants can be chosen in terms of $\beta,c_0,C_0$ and any eventual upper bound $B$ on $M\log N/N$. In the necessary direction it suffices even to require the lower bound for one of the two exponents at $u=x$ and one allowed carrier at each $N$.
+\end{theorem}
+
+Thus the number of consecutive frequencies may grow as any fixed multiple of $N/\log N$. A polynomial component imposes its own restriction near the endpoints, even when the oscillatory component vanishes. The failure for a wider band admits a quantitative bound. Below, positive constants denoted by $c,C$ may change from one occurrence to the next.
+\begin{theorem}\label{bad}
+Suppose $M\log N/N\to\infty$ and set $V=\min(M,N)\log N/N$. With probability tending to one, for every allowed $\Omega$ there is a nonzero $q$ such that, with $p=0$, simultaneously for $r=1,2$,
+\[
+ D_r(g,x)\le C e^{-c\sqrt V}\norm q_r,\qquad
+ \norm g_r\ge c\norm q_r .
+\]
+The witness may depend on the point set and on $\Omega$.
+\end{theorem}
+
+The sampling problem arises when thermal amplitudes are changed while moments are preserved. Failure of the sampling inequality alone does not settle which targets can be attained. Shmalo \cite[Open problems, question 2]{Sh} asks whether the circular unitary ensemble (CUE) allows $M$ of order $N/\sqrt{\log N}$. The largest gap in the normalized eigenangles has order $\sqrt{\log N}/N$ \cite{BB}. At the proposed bandwidth a gap of this size therefore has too little room to make a band concentrate arbitrarily well inside it. Theorem~\ref{bad} gives a negative answer by leaving a periodic set of narrow intervals available to the points. The phase on these intervals makes the real measurement small. This argument concerns a real projection at high frequency. A complex envelope observed in modulus has no such phase obstruction.
+
+The lower bound in \cite{Sh} treats determinantal processes of comparable intensity for $K^2+M\le aN/\log N$ with $a$ small. It also gives a different process exhibiting failure beyond this scale in $M$. We treat all fixed multiples in the CUE case and separate the polynomial restriction from the frequency restriction. Random sampling of trigonometric polynomials was studied, for example, by Bass and Gr\"ochenig \cite{BG}. Our proof uses the independent Bernoulli representation of a determinantal count \cite{HKPV}, a local observation argument in the spirit of the Logvinenko--Sereda theorem \cite{Kov}, and the residue classes of Fourier indices that occur in the study of powers of Haar unitaries \cite{Rains}. The estimates below admit direct proofs.
+
+\section{Counting and observation estimates}\label{tools}
+
+\subsection{Counts and voids}
+Put $v(t)=(e^{2\pi ijt})_{0\le j<N}$, viewed as a column, and for measurable $H\subset[0,1]$ write
+\[
+ B_H=\int_H v(t)v(t)^*\dd t,\qquad X(H)=\#\{i:x_i\in H\}.
+\]
+With $I$ the identity matrix we have $0\le B_H\le I$ and $\operatorname{tr} B_H=N|H|$. Write $\Prob$ for probability and $\E$ for expectation. The CUE density in random order is
+$|\det(v(x_1),\ldots,v(x_N))|^2/N!$. Expanding the two determinants and integrating against $\prod_i f(x_i)$ gives
+\begin{equation}\label{mult}
+ \E\prod_i f(x_i)=\det\!\int_0^1 f(t)v(t)v(t)^*\dd t
+\end{equation}
+for bounded measurable $f$. Taking $f=1+(z-1)\ind_H$ identifies $X(H)$ in law with a sum of independent Bernoulli variables whose parameters are the eigenvalues of $B_H$. The exponential moment of that sum is at most $\exp(N|H|(e^s-1))$ at $s\in\R$. In particular
+\begin{equation}\label{tail}
+ \Prob\{X(H)<N|H|/2\}+\Prob\{X(H)>2N|H|\}\le 2e^{-cN|H|}.
+\end{equation}
+
+The void probability is $\det(I-B_H)$. For disjoint measurable sets $H,T\subset[0,1]$ the two void indicators have nonpositive covariance. Indeed, with $A=I-B_H>0$,
+\[
+ \det(A-B_T)=\det A\cdot\det(I-B_T^{1/2}A^{-1}B_T^{1/2})
+ \le \det A\cdot\det(I-B_T).
+\]
+The second determinant is of a positive semidefinite matrix since $B_T\le A$, and $A^{-1}\ge I$. If $A$ is singular the joint probability is zero. When $A\ge\alpha I$ with $0<\alpha<1$, concavity on the chord of $\log(1-s)$ for $0\le s\le1-\alpha$ yields
+\begin{equation}\label{chord}
+ \Prob\{X(H)=0\}\ge
+ \exp\left(\frac{\log\alpha}{1-\alpha}N|H|\right).
+\end{equation}
+Conditional on this void, the intensity on $H^c$ is $v(t)^*A^{-1}v(t)$. To see this, differentiate \eqref{mult} at $z=0$ with $f=\ind_{H^c}(1+z h)$ and divide by $\det A$. The conditional intensity is at least $N$ and its excess over $N$ integrates to $N|H|$ on $H^c$.
+
+\subsection{Derivative bounds}
+For $w(t)=\sqrt{t(1-t)}$ and $r=1,2$, we use
+\begin{equation}\label{bern}
+ \norm{q'}_r\le C M\norm q_r,\qquad
+ \norm{w p'}_r\le C K\norm p_r,\qquad
+ \norm{p'}_r\le C K^2\norm p_r.
+\end{equation}
+Here are details including the behavior at the endpoints. On the circle of length $2\pi$ let $T$ have trigonometric degree at most $k\ge1$. Choose a fixed smooth compactly supported function $\psi$ equal to one on $[-1,1]$. With normalized circular convolution, $T=T*V_k$ for $V_k=\sum_j\psi(j/k)e^{ij\theta}$. For $a=0,1,2$ and $|\theta|\le\pi$,
+\[
+ |V_k^{(a)}(\theta)|\le C k^{a+1}(1+k|\theta|)^{-4}.
+\]
+Indeed the sum of the absolute coefficients is $O(k^{a+1})$, and multiplication by $(1-e^{i\theta})^4$ takes fourth differences whose absolute sum is $O(k^{a-3})$ by the mean value theorem. Hence $\norm{T'}_r\le Ck\norm T_r$ and $\norm{T^{(a)}}_\infty\le C k^{a+1/r}\norm T_r$. Rescaling gives the first bound of \eqref{bern} and also covers two-sided trigonometric polynomials.
+
+Take $T(\theta)=p((1-\cos\theta)/2)$ and $k=K$. The arcs where $|\sin\theta|\le\gamma/K$ carry at most $C\gamma\norm T_r^r$ by the supremum bound. Choosing $\gamma$ small gives
+\[
+ \int |T|^r\dd\theta\le C K\int |T|^r|\sin\theta|\dd\theta .
+\]
+H\"older's inequality with the measure $|V_K'(\theta-\phi)|\dd\phi$ and the Lipschitz bound for $|\sin|$ give
+\[
+ \int |T'|^r|\sin\theta|\dd\theta
+ \le C K^{r-1}\int |T(\phi)|^r(K|\sin\phi|+1)\dd\phi
+ \le C K^r\int |T|^r|\sin\theta|\dd\theta .
+\]
+Here $\int|V_K'|\le CK$ and $\int |\theta||V_K'|\le C$ on $[-\pi,\pi]$. On $0\le\theta\le\pi$ we have $\dd t=w(t)\dd\theta$ and $T'=w p'$, proving the weighted bound. It implies the last bound of \eqref{bern} where the distance to $\{0,\pi\}$ is at least $1/K$. On the remaining arcs $T'$ vanishes at the adjacent endpoint, so $|p'|\le C\norm{T''}_\infty\le C K^{2+2/r}\norm p_r$. Their total $t$-length is $O(K^{-2})$, as required.
+
+\subsection{Observation on part of each interval}
+\begin{lemma}\label{obs}
+Let a finite partition of $[0,1]$ have intervals $J$ of length at most $H$. If $|E\cap J|\ge |J|/2$ for all $J$, then a trigonometric polynomial $F$ of degree at most $m$ satisfies
+\[
+ \norm F_r\le C(mH)\norm F_{r,E},\qquad r=1,2 ,
+\]
+where $C$ is bounded on bounded sets and the subscript $E$ restricts the integral without renormalizing.
+\end{lemma}
+\begin{proof}
+For an algebraic polynomial $P$ of degree below $l$, the set in $E\cap J$ on which $|P|\le4|J|^{-1/r}\norm P_{r,E\cap J}$ has measure at least $|J|/4$. Choose $l$ points there with pairwise distances at least $|J|/(8l)$ by removing a neighborhood of that radius at each step. At the $i$th ordered point the absolute Lagrange denominator is at least $(|J|/(8l))^{l-1}(i-1)!(l-i)!$. Bounding every numerator by $|J|^{l-1}$ and summing gives
+$\norm P_{r,J}\le C_1^l\norm P_{r,E\cap J}$ for an absolute $C_1$.
+Take $P$ to be the Taylor polynomial of $F$ at the left endpoint. The integral remainder is a one-sided convolution with kernel $s^{l-1}/(l-1)!$ for $0<s<|J|$. Its $L^r(J)$ norm is at most $H^l\norm{F^{(l)}}_{r,J}/l!$. Combining the interval estimates in $\ell^r$ and iterating the trigonometric derivative bound gives
+\[
+ \norm F_r\le C_1^l\norm F_{r,E}
+       +(1+C_1^l)(C mH)^l\norm F_r/l! .
+\]
+For $l$ sufficiently large in terms of an upper bound on $mH$ the last coefficient is at most $1/2$.
+\end{proof}
+
+\section{Enough phases in enough intervals}
+
+We first work at the original points. Put $z(t)=e^{-\beta t}q(t)$, so
+$\norm z_r\asymp\norm q_r$ and $\norm{z'}_r\le CM\norm q_r$.
+Call an interval $I$ good if, for all allowed carriers and all $a\in\R$, $b\in\C$,
+\begin{equation}\label{good}
+ \frac1N\sum_{x_i\in I}|a+\Re(e^{i\Omega x_i}b)|^r
+ \ge d |I|(|a|+|b|)^r,\qquad r=1,2 .
+\end{equation}
+Here $d>0$ depends only on the carrier bounds. Endpoints shared by two intervals are assigned to just one.
+
+\begin{lemma}\label{many}
+For any $s$ fixed disjoint intervals of length $h$, with $Nh$ sufficiently large,
+the probability that all $s$ are bad is at most $\exp(-c sNh)$.
+\end{lemma}
+\begin{proof}
+Normalize $|a|+|b|=1$ and absorb the phase at the left endpoint into $b$.
+On a full period the mean square is $a^2+|b|^2/2\ge1/3$, while the modulus is at most one.
+Hence on a fixed positive fraction of each interval the modulus exceeds $1/3$,
+since $c_0Nh$ tends past any fixed number of periods.
+On the rescaled interval $[0,1]$ take a fixed fine net of the normalized coefficients
+and a net of the same fixed mesh for $\Omega h\in[c_0Nh,C_0Nh]$.
+There are at most $C(1+Nh)$ choices, and each function is within $1/6$ uniformly of a net function.
+For each choice retain the set on which the net function exceeds $1/3$ in modulus.
+Its measure is at least $\rho h$ for a fixed $\rho>0$.
+If every such set has at least $\rho Nh/2$ points, \eqref{good} follows with $d=\rho/72$.
+If all intervals are bad, some choice of one set in each has a union with fewer
+than half its expected count. Apply \eqref{tail} and sum over at most
+$[C(1+Nh)]^s$ choices, absorbing this factor into the exponential.
+\end{proof}
+
+\begin{proof}[Sufficiency in Theorem~\ref{main}]
+Choose a large fixed $A$ and then a fixed positive integer $L$ divisible by four.
+Write $H=A\log N/N$, $h=H/L$. Select $\lambda\to\infty$ with
+$\lambda=o(\log N)$ and $\lambda K^2/N\to0$.
+At each endpoint put consecutive intervals of lengths $j\lambda/N$,
+$1\le j\le J=\lfloor Nh/\lambda\rfloor$.
+Each resulting strip has length
+$\sigma=\lambda J(J+1)/(2N)\asymp Nh^2/\lambda=o(1)$.
+Partition the remaining interval into $\lfloor(1-2\sigma)/H\rfloor$
+equal blocks, each of length between $H$ and $2H$, and each into $L$ equal cells.
+Call the endpoint intervals cells as well.
+
+With probability tending to one all endpoint cells are good and have counts at most twice their means.
+Indeed the error is bounded by $C\sum_{j\ge1}e^{-cj\lambda}$.
+For a middle block the chance that at least a quarter of its cells are bad is at most
+$2^L\exp(-cNH/4)$ by Lemma~\ref{many}.
+The probability that the block has more than twice its expected count is at most $2e^{-cNH}$.
+Thus $A$ can be fixed independently of $L$ so that both failures are absent in all blocks with high probability.
+Work on this event and let $E$ be the union of good cells with count at most eight times their mean.
+The count bound on each block excludes at most a quarter of its cells on grounds of size,
+so at least half of each block belongs to $E$.
+
+Use as coarse intervals $D$ the individual endpoint cells and the whole middle blocks.
+For each such $D$ one has
+\[
+ |D|\le C\big(\lambda/N+\sqrt{\lambda/N}\,w(t)\big)\quad(t\in D)
+\]
+with a constant allowed to depend on $L$.
+This follows from the sum of the preceding lengths at the ends and $w(t)\ge c\sqrt\sigma$ in the middle.
+Consequently \eqref{bern} gives
+\[
+ \left(\sum_D |D|^r\norm{p'}_{r,D}^r\right)^{1/r}
+ \le C_L(\lambda K^2/N+K\sqrt{\lambda/N})\norm p_r=o(1)\norm p_r.
+\]
+For any absolutely continuous $f$, the oscillation on $D$ is at most
+$|D|^{1-1/r}\norm{f'}_{r,D}$. Thus replacing $p$ by its left endpoint value
+on each $D$ costs $o(1)\norm p_r$ in both continuous and empirical norm, using the coarse count bound.
+Since $|E\cap D|\ge |D|/2$, this also gives
+$\norm p_r\le 2\norm p_{r,E}+o(1)\norm p_r$.
+By Lemma~\ref{obs} applied to $q$,
+$\norm q_r\le C_{A,B,\beta}\norm z_{r,E}$ independently of $L$.
+
+For the upper bound, averaging the oscillation bound on each $D$ gives
+\[
+ \left(N^{-1}\sum_i |f(x_i)|^r\right)^{1/r}\le
+ C\left(\norm f_r+\left(\sum_D |D|^r\norm{f'}_{r,D}^r\right)^{1/r}\right).
+\]
+Apply this to $p,z$, using $HM\le AB$.
+For the lower bound freeze $z$ at the left endpoint of each \emph{cell}.
+The continuous error is at most $2h\norm{z'}_r$. On $E$ the empirical error is at most $C h\norm{z'}_r$.
+Summing \eqref{good} for the frozen coefficients and undoing both replacements gives
+\[
+ W_r(p,q)\le C_{A,B,\beta,c_0,C_0}
+ \big(D_r(g,x)+o(1)\norm p_r+(AB/L)\norm q_r\big).
+\]
+Fix $L$ sufficiently large, then $N$ sufficiently large, and absorb the last two terms.
+
+Finally if $|u_i-x_i|\le\eta/N$ with $\eta\le1$, the segment between them lies
+in the union of the coarse interval containing $x_i$ and its immediate neighbors.
+Adjacent coarse lengths have bounded ratios for fixed $L$.
+The upper bounds for $p$ and $q$ apply separately to all intermediate samples
+$x_i+s(u_i-x_i)$, $0\le s\le1$. Indeed each coarse interval at those samples
+has count bounded by the sum of three original counts, hence by $C_L N|D|$.
+The same estimates apply to $p'$ and $q'$ in the same spaces. Integrating $g'$
+along the segments and using \eqref{bern} gives
+\[
+ |D_r(g,u)-D_r(g,x)|\le C_L\eta N^{-1}
+ \big(K^2\norm p_r+(M+\beta+C_0N)\norm q_r\big).
+\]
+Taking $\eta$ sufficiently small completes the proof.
+\end{proof}
+
+\section{The obstruction from nearly aligned phases}
+
+\begin{lemma}\label{slits}
+Suppose $k$ is an integer with $k\ge c_1 N$ for a fixed $c_1>0$.
+For $0<\delta<1/4$ and $a\in\R$, put
+$S=\{t:\operatorname{dist}(k(t-a),\mathbb Z)\le\delta\}$.
+Then $B_S\ge c\delta^D I$ for constants depending only on $c_1$.
+\end{lemma}
+\begin{proof}
+The periodic indicator makes distinct residue classes modulo $k$ orthogonal on $S$.
+Within one class, changing variables to $y=k(t-a)$ and adjusting the phases
+reduces the integral to that of $|P(e^{2\pi iy})|^2$ on $[-\delta,\delta]$,
+where $P$ has at most $d=\lceil 1/c_1\rceil+1$ consecutive coefficients starting at zero.
+The full norm is the corresponding integral over one period.
+On a subset of length at least $\delta$ the modulus is at most
+$\delta^{-1/2}$ times the restricted norm. Choose $d$ points there separated by
+$\delta/(3d)$, as in Lemma~\ref{obs}. Their chord distances are at least $c_d\delta$.
+Interpolation bounds the supremum on the circle by $C_d\delta^{1/2-d}$ times
+the restricted norm. Squaring and adding over classes proves the assertion.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{bad}]
+Put $m=\min(M,N)$ and take $\ell=\lfloor\epsilon\sqrt V\rfloor$ with
+$\epsilon>0$ small and fixed. In particular $\ell\to\infty$ and
+$m\gg N/\log N$ in the sense that the ratio diverges.
+Set $n=\lfloor m/(4\ell)\rfloor$, $b=\ell(n-1)$ and
+\[
+ F(s)=\left|\frac1n\sum_{j=0}^{n-1}e^{2\pi ijs}\right|^{2\ell}.
+\]
+Its degree is $b$, and $2b<M$. With $u=\operatorname{dist}(s,\mathbb Z)$,
+\[
+ 0\le F(s)\le\min\{1,(2nu)^{-2\ell}\},\qquad
+ F(s)\ge c\quad (u\le c/(n\sqrt\ell)).
+\]
+The latter follows by centering the sum and bounding each cosine from below by
+$1-Cn^2u^2$. In particular $\norm F_r^r\ge c/(n\sqrt\ell)$.
+We also have $\norm F_r^r\le C/(n\sqrt\ell)$.
+Indeed for $u\le1/n$ the deficit of the squared modulus of the average from one is
+$n^{-2}\sum_{j,j'}(1-\cos(2\pi(j-j')s))\ge c n^2u^2$,
+using pairs with $n/4\le |j-j'|\le n/2$. Integrate the resulting Gaussian bound
+and use the displayed power bound outside this range.
+
+Write $\omega=\Omega+2\pi b$. For each allowed $\omega$ approximate $\omega/(2\pi)$
+by an integer $k$ with error at most $\delta n$, where $\delta=e^{-\ell}$.
+A fixed grid of at most $C(1+N/(\delta n))$ such integers suffices:
+use spacing $\lfloor\delta n\rfloor$, which tends to infinity.
+All its members are at least $c_1N$ for large $N$.
+The grid size is $N^{o(1)}$ because $\ell=O(\sqrt{\log N})$ and $N/n=O(\ell\log N)$.
+
+For large $N$ we have $n\ge m/(8\ell)$, and $\ell^2\le\epsilon^2V=\epsilon^2m\log N/N$. Hence
+\[
+ \frac{\ell N}{n}\le\frac{8\ell^2N}{m}\le8\epsilon^2\log N.
+\]
+
+Pack at least $cn$ disjoint intervals $I_a=[a-1/n,a+1/n]$ into $[1/4,3/4]$.
+For fixed $k$ let $H_a=I_a\setminus S$ with the slits of Lemma~\ref{slits} centered at $a$.
+Since $I-B_{H_a}\ge B_S$, \eqref{chord} gives
+\[
+ \Prob\{X(H_a)=0\}\ge\exp(-C\ell N/n)
+ \ge\exp(-C'\epsilon^2\log N)\ge N^{-1/4}
+\]
+after fixing $\epsilon$ small. The number of voids has variance at most its mean
+by the nonpositive covariances. Thus the probability of no void for this $k$
+is at most $N^{1/4}/(cn)$. A union bound gives a void for every grid member
+with probability tending to one.
+
+On the same event we may assume every interval of length $1/n$ contains at most
+$C(N/n+\log N)$ points. For the $n$ aligned intervals this follows from the exponential
+moment at $s=1$ and a union bound, and two aligned intervals cover any translate.
+For each carrier choose its grid member and a successful center. Put
+\[
+ q(t)=-i e^{-i\Omega a}e^{2\pi ib(t-a)}F(t-a).
+\]
+This has the required frequencies, and the real measurement before damping is
+$F(t-a)\sin(\omega(t-a))$. Its continuous norm is at least $c\norm F_r$,
+since the central interval of length $c/(n\sqrt\ell)$ contains a diverging number of periods
+and $e^{-\beta t}\ge e^{-\beta}$.
+At sampled points in $I_a$, the sine is at most $4\pi\delta$ in modulus.
+Outside $I_a$ group points by $j/n\le\operatorname{dist}(t-a,\mathbb Z)<(j+1)/n$,
+$j\ge1$. Each group has at most $C(N/n+\log N)$ points. Therefore
+\[
+ \frac{D_r(g,x)^r}{\norm q_r^r}
+ \le C\sqrt\ell(1+n\log N/N)
+ \left((4\pi\delta)^r+\sum_{j\ge1}(2j)^{-2r\ell}\right)
+ \le Ce^{-c\ell}.
+\]
+Here $n\log N/N\le V/(4\ell)=O_\epsilon(\ell)$.
+Both exponents use the same witness.
+\end{proof}
+
+\section{The endpoint obstruction}
+
+\begin{proof}[Necessity in Theorem~\ref{main}]
+If $M\log N/N$ is unbounded, apply Theorem~\ref{bad} on a subsequence
+where it tends to infinity. Suppose next that $K\ge\kappa\sqrt N$
+on a subsequence for some fixed $\kappa>0$. Choose $n=\lfloor\kappa\sqrt N/3\rfloor$.
+For $t=(1-\cos\theta)/2$ set
+\[
+ p(t)=\left|n^{-1}\sum_{j=0}^{n-1}e^{ij\theta}\right|^4 .
+\]
+This even trigonometric polynomial is a polynomial of degree at most $2(n-1)<K$ in $t$.
+It is bounded below by a positive constant for $0\le t\le c/n^2$, and
+$|p(t)|\le\min(1,(n^2t)^{-2})$ by the geometric sum.
+Thus $\norm p_r^r\ge c/n^2$.
+
+Fix a large $R$ and let $H=[0,R/n^2]$.
+Lemma~\ref{obs} with $r=2$ on the partition consisting of $[0,2R/n^2]$
+and intervals of length at most $2R/n^2$ in the remainder gives
+$I-B_H\ge\alpha_{\kappa,R} I$ for some fixed $\alpha_{\kappa,R}>0$,
+using degree $N-1$ and $E=H^c$.
+By \eqref{chord}, the event $X(H)=0$ has probability bounded below independently of $N$.
+On this event the conditional intensity estimate gives
+\[
+ \E[D_r(p,x)^r\mid X(H)=0]
+ \le\int_{H^c}|p|^r\dd t+|H|\sup_{H^c}|p|^r
+ \le C n^{-2} R^{1-2r}.
+\]
+For any proposed positive lower constant choose $R$ large enough that
+Markov's inequality gives conditional failure probability at least one half.
+Taking $q=0$ proves necessity.
+\end{proof}
+
+\section*{Open problems}
+\begin{enumerate}
+\item Let $b$ be the best lower constant in \eqref{mz} when $M\le BN/\log N$. How does it decay as $B$ grows? The
+witnesses of Theorem~\ref{bad} are of size $e^{-c\sqrt V}$ at the sample points, while Lemma~\ref{obs} has a constant
+exponential in $mH$, which is of order $B$ in the proof of Theorem~\ref{main}. The exponent of the witness is held at
+$\sqrt V$ because a window with exponent $\ell$ needs a void whose probability is only bounded below by
+$\exp(-C\ell N/n)$, with $N/n$ of order $\ell N/M$.
+\item Do the same two conditions describe sampling at the points of the circular ensembles with Dyson index other than
+two? The bounds on counts and voids in Section~\ref{tools} come from the determinant formula \eqref{mult}, which is
+special to the unitary ensemble.
+\end{enumerate}
+
+\section*{Attribution}
+The question and the earlier sampling result are due to Shmalo \cite{Sh}.
+The count representation is due to Hough, Krishnapur, Peres and Vir\'ag \cite{HKPV}.
+The phase argument uses Fourier residue classes as in Rains \cite{Rains}.
+The observation estimate follows the approach of Kovrijkine \cite{Kov}.
+
+\section*{Acknowledgments}
+This research was carried out within the Math Brain program~\cite{Brain,BrainPaper}, which is developed with Claude
+(Anthropic) and Codex (OpenAI) agents, and uses the Brain framework~\cite{Framework}.
+
+\section*{Funding}
+The research presented in this paper was supported by the European Research Council (ERC) under the European Union's
+Horizon Europe research and innovation program (grant agreement No.~101041711). It was also supported by Convex
+Nexus Capital, by the Israel Science Foundation (grant number 4101/25), and by Axia through the
+BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its education credits
+program (credit 530550103).
+
+\section*{Declaration of competing interest}
+The author holds equity in Convex Nexus Capital and has a management role at Convex Nexus Capital.
+
+\section*{Declaration of generative AI}
+This paper is part of a broader research project on AI systems that prove mathematical results. Under the author's
+direction, an OpenAI Codex agent started the draft, stated the two theorems and proved the derivative and observation
+estimates. A second OpenAI Codex agent supplied the proofs that follow the observation lemma. A third OpenAI Codex
+agent, which had not written the draft, checked the proofs of the two theorems. A session of Claude Sonnet 5.6
+(Anthropic), working in Claude Code, added the display of the bound on $\ell N/n$ and the closing statements. A second
+such session read the proofs line by line, and a third searched the literature, added the open problems and prepared
+the text for release. No
+mathematician has checked the proofs, and no proof assistant was used. The author set the research direction. The
+author takes full responsibility for the content.
+
+\section*{Data availability}
+The argument is analytical and uses no experimental data. The source of the paper is at
+
+\smallskip\noindent\url{https://github.com/yspennstate/cue-sampling-threshold-oscillatory-band}
+
+\appendix
+\section{Notation}
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+Symbol & Meaning & First use\\ \hline
+$N,x_i$ & matrix size and normalized eigenangles & Section 1\\
+$K,M$ & polynomial dimension and band size & Section 1\\
+$\Omega,\beta$ & carrier and damping parameter & Section 1\\
+$p,q,g$ & polynomial, envelope and real measurement & Section 1\\
+$W_r,D_r$ & component norm sum and empirical norm & Section 1\\
+$V$ & scaled bandwidth in the obstruction & Theorem~\ref{bad}\\
+$B_H,X(H)$ & restricted Fourier matrix and count & Section 2\\
+$w$ & endpoint weight & Section 2\\
+$z$ & damped envelope & Section 3\\
+$H,h$ & nominal block and cell lengths & Section 3\\
+$A,L$ & block multiplier and subdivision count & Section 3\\
+$S,k,\delta$ & slits, repetition count and half-width in cycles & Section 4\\
+$\ell,n,F$ & exponent, kernel length and localized polynomial & Section 4
+\end{tabular}
+\end{center}
+\begin{thebibliography}{9}
+\bibitem{BG} R. F. Bass and K. Gr\"ochenig,
+\href{https://doi.org/10.1137/S0036141003432316}{Random sampling of multivariate trigonometric polynomials},
+SIAM J. Math. Anal. 36 (2004), 773--795.
+\bibitem{BB} G. Ben Arous and P. Bourgade,
+\href{https://arxiv.org/abs/1010.1294}{Extreme gaps between eigenvalues of random matrices},
+Ann. Probab. 41 (2013), 2648--2681.
+\bibitem{HKPV} J. B. Hough, M. Krishnapur, Y. Peres and B. Vir\'ag,
+\href{https://arxiv.org/abs/math/0503110}{Determinantal processes and independence},
+Probab. Surv. 3 (2006), 206--229.
+\bibitem{Kov} O. Kovrijkine,
+\href{https://arxiv.org/abs/math/0012186}{Some results related to the Logvinenko--Sereda theorem},
+Proc. Amer. Math. Soc. 129 (2001), 3037--3047.
+\bibitem{Rains} E. M. Rains,
+\href{https://arxiv.org/abs/math/0008079}{Images of eigenvalue distributions under power maps},
+Probab. Theory Related Fields 125 (2003), 522--538.
+\bibitem{Sh} Y. Shmalo,
+\href{https://github.com/yspennstate/moving-many-thermal-amplitudes/blob/7a4af12b7d58b282c9a8c2b17c827673ee1c84ab/thermal-control.tex}{How many thermal amplitudes can be moved at once?}, 2026, open question 2.
+\bibitem{Framework} Y. Shmalo, \emph{Brain framework}, 2026,
+\url{https://github.com/yspennstate/brain-framework-public}.
+\bibitem{Brain} Y. Shmalo, \emph{Math research brain: the method, with a worked
+example}, 2026, \url{https://github.com/yspennstate/math-brain-public}.
+\bibitem{BrainPaper} Y. Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical
+research}, 2026, \url{https://doi.org/10.5281/zenodo.24156239}.
+\end{thebibliography}
+\end{document}
